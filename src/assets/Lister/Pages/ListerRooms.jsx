@@ -6,9 +6,7 @@ export default function ListerRooms() {
   const { user } = useAuth();
   const { rooms } = useApp();
 
-  // --------------------------------------------------
-  // GET ONLY ROOMS POSTED BY CURRENT LISTER
-  // --------------------------------------------------
+ 
 
   const myRooms = rooms.filter(
     (room) =>
@@ -16,10 +14,7 @@ export default function ListerRooms() {
       room.listerEmail === user?.email
   );
 
-  // --------------------------------------------------
-  // GET MAIN IMAGE
-  // --------------------------------------------------
-
+  
   const getMainImage = (room) => {
     if (
       room.outsidePhotos &&
@@ -50,10 +45,7 @@ export default function ListerRooms() {
     return null;
   };
 
-  // --------------------------------------------------
-  // STATUS STYLE
-  // --------------------------------------------------
-
+  
   const getStatusStyle = (status) => {
     if (status === "approved") {
       return "bg-emerald-50 text-emerald-700 border border-emerald-200";
@@ -73,9 +65,7 @@ export default function ListerRooms() {
   return (
     <div className="container-page py-12">
 
-      {/* =====================================================
-          HEADER
-      ===================================================== */}
+      
 
       <div className="flex flex-wrap items-end justify-between gap-4">
 
@@ -103,10 +93,7 @@ export default function ListerRooms() {
 
       </div>
 
-      {/* =====================================================
-          SUMMARY
-      ===================================================== */}
-
+     
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
 
         {/* TOTAL */}
@@ -179,9 +166,7 @@ export default function ListerRooms() {
 
       </div>
 
-      {/* =====================================================
-          ROOMS
-      ===================================================== */}
+     
 
       {myRooms.length > 0 ? (
 
@@ -197,9 +182,7 @@ export default function ListerRooms() {
                 className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900"
               >
 
-                {/* =================================================
-                    ROOM IMAGE
-                ================================================= */}
+                
 
                 <div className="relative h-56 w-full bg-slate-100 dark:bg-slate-800">
 
@@ -231,9 +214,7 @@ export default function ListerRooms() {
 
                 </div>
 
-                {/* =================================================
-                    ROOM DETAILS
-                ================================================= */}
+                
 
                 <div className="p-5">
 
@@ -341,9 +322,7 @@ export default function ListerRooms() {
                     </p>
                   )}
 
-                  {/* =================================================
-                      ACTION
-                  ================================================= */}
+                 
 
                   <div className="mt-5">
 
@@ -366,9 +345,7 @@ export default function ListerRooms() {
 
       ) : (
 
-        /* =====================================================
-           NO ROOMS
-        ===================================================== */
+        
 
         <div className="mt-10 rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center dark:border-slate-700 dark:bg-slate-900">
 

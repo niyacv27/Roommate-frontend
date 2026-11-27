@@ -6,9 +6,17 @@ import {
   del,
 } from "../API/axiosServices";
 
-// =====================================================
-// ROOM APIs
-// =====================================================
+
+export const registerUserAPI = (userData) =>
+  post("/auth/register", userData);
+
+export const loginUserAPI = (userData) =>
+  post("/auth/login", userData);
+
+export const getMyProfileAPI = () =>
+  get("/user/profile");
+
+
 
 export const getRooms = (params) =>
   get("/rooms", { params });
@@ -32,16 +40,6 @@ export const rejectRoom = (id, data) =>
   patch(`/rooms/${id}/reject`, data);
 
 
-// =====================================================
-// INTEREST REQUEST APIs
-// =====================================================
-
-// These APIs will be connected later
-// when the Node.js + Express backend is created.
-//
-// For the current frontend-only demo,
-// interest requests are handled by AppContext
-// and stored in localStorage.
 
 export const createInterestRequest = (data) =>
   post("/requests", data);

@@ -26,18 +26,14 @@ import Unauthorized from "./assets/User/Pages/Unauthorized";
 
 import AdminTokenPayments from "./assets/Admin/Pages/AdminTokenPayments";
 
-// =====================================================
-// LISTER PAGES
-// =====================================================
+
 
 import ListerDashboard from "./assets/Lister/Pages/ListerDashboard";
 import ListerRooms from "./assets/Lister/Pages/ListerRooms";
 import AddRoom from "./assets/Lister/Pages/AddRoom";
 import Requests from "./assets/Lister/Pages/Requests";
 
-// =====================================================
-// ADMIN PAGES
-// =====================================================
+
 
 import AdminDashboard from "./assets/Admin/Pages/AdminDashboard";
 import AdminRooms from "./assets/Admin/Pages/AdminRooms";
@@ -46,9 +42,7 @@ import AdminUsers from "./assets/Admin/Pages/AdminUsers";
 export default function App() {
   const { user } = useAuth();
 
-  // =====================================================
-  // SELECT NAVBAR BASED ON USER ROLE
-  // =====================================================
+  
 
   const renderNavbar = () => {
     if (user?.role === "admin") {
@@ -64,18 +58,12 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-      {/* =================================================
-          ROLE-BASED NAVBAR
-      ================================================= */}
-
+      
       {renderNavbar()}
 
       <main>
         <Routes>
-          {/* =================================================
-              PUBLIC ROUTES
-          ================================================= */}
-
+          
           <Route path="/" element={<Home />} />
 
           <Route path="/login" element={<Login />} />
@@ -92,9 +80,7 @@ export default function App() {
 
           <Route path="/unauthorized" element={<Unauthorized />} />
 
-          {/* =================================================
-              LOGGED-IN USER ROUTES
-          ================================================= */}
+         
 
           {/* Profile */}
 
@@ -129,9 +115,7 @@ export default function App() {
             }
           />
 
-          {/* =================================================
-              ROOM LISTER ROUTES
-          ================================================= */}
+          
 
           {/* Lister Dashboard */}
 
@@ -177,9 +161,7 @@ export default function App() {
             }
           />
 
-          {/* =================================================
-              ADMIN ROUTES
-          ================================================= */}
+          
 
           {/* Admin Dashboard */}
 
@@ -225,10 +207,7 @@ export default function App() {
         </Routes>
       </main>
 
-      {/* =================================================
-          FOOTER
-      ================================================= */}
-
+      
       <Footer />
     </div>
   );

@@ -102,9 +102,7 @@ export default function Rooms() {
   return (
     <div className="container-page py-12">
 
-      {/* =====================================================
-          PAGE HEADER
-      ====================================================== */}
+    
 
       <div>
         <p className="text-sm font-black uppercase tracking-widest text-teal-700">
@@ -121,9 +119,7 @@ export default function Rooms() {
         </p>
       </div>
 
-      {/* =====================================================
-          FILTER SECTION
-      ====================================================== */}
+      
 
       <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
 
@@ -217,9 +213,7 @@ export default function Rooms() {
         </button>
       </div>
 
-      {/* =====================================================
-          RESULTS COUNT
-      ====================================================== */}
+      
 
       <div className="mt-8 flex items-center justify-between">
         <p className="text-sm font-semibold text-slate-500">
@@ -227,10 +221,7 @@ export default function Rooms() {
         </p>
       </div>
 
-      {/* =====================================================
-          ROOM CARDS
-      ====================================================== */}
-
+      
       {current.length > 0 ? (
         <div className="mt-4 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {current.map((room) => (
@@ -254,10 +245,7 @@ export default function Rooms() {
         </div>
       )}
 
-      {/* =====================================================
-          PAGINATION
-      ====================================================== */}
-
+      
       {filtered.length > 0 && (
         <div className="mt-8 flex items-center justify-center gap-3">
 

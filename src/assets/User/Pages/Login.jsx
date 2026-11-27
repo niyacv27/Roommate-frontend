@@ -3,141 +3,117 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
 import { useAuth } from "../../../ContextAPI/AuthContext";
+import { loginUserAPI } from "../../../Services/APIServices";
 
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const { login } = useAuth();
+  const { setUser } = useAuth();
   const navigate = useNavigate();
 
-  // ---------------------------------------------
   // Email validation
-  // ---------------------------------------------
   const validateEmail = (email) => {
-    const emailRegex =
-      /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(email);
   };
 
-  // ---------------------------------------------
-  // Password validation
-  // ---------------------------------------------
-  const validatePassword = (password) => {
-    const passwordRegex =
-      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}$/;
-
-    return passwordRegex.test(password);
-  };
-
-  // ---------------------------------------------
   // Login submit
-  // ---------------------------------------------
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
 
     const cleanEmail = email.trim().toLowerCase();
 
-    // -------------------------------------------
-    // Check empty email
-    // -------------------------------------------
+    // Check email
     if (!cleanEmail) {
       Swal.fire({
         icon: "warning",
         title: "Email required",
         text: "Please enter your email address.",
       });
-
       return;
     }
 
-    // -------------------------------------------
-    // Check email pattern
-    // -------------------------------------------
     if (!validateEmail(cleanEmail)) {
       Swal.fire({
         icon: "warning",
         title: "Invalid email",
         text: "Please enter a valid email address.",
       });
-
       return;
     }
 
-    // -------------------------------------------
-    // Check empty password
-    // -------------------------------------------
+    // Check password
     if (!password.trim()) {
       Swal.fire({
         icon: "warning",
         title: "Password required",
         text: "Please enter your password.",
       });
-
       return;
     }
 
-    // -------------------------------------------
-    // Check password pattern
-    // -------------------------------------------
-    if (!validatePassword(password)) {
-      Swal.fire({
-        icon: "warning",
-        title: "Invalid password",
-        text:
-          "Password must contain at least 6 characters, one uppercase letter, one lowercase letter and one number.",
+    try {
+      // Send login request to backend
+      const response = await loginUserAPI({
+        email: cleanEmail,
+        password,
       });
 
-      return;
-    }
+      console.log("Login response:", response.data);
 
-    // -------------------------------------------
-    // Call login from AuthContext
-    // -------------------------------------------
-    const result = login(
-      cleanEmail,
-      password
-    );
+      const { token, user } = response.data;
 
-    // -------------------------------------------
-    // Login failed
-    // -------------------------------------------
-    if (!result.success) {
-      Swal.fire({
-        icon: "error",
-        title: "Login failed",
-        text: result.message,
+      // Check response
+      if (!token || !user) {
+        throw new Error("Invalid login response from server");
+      }
+
+      // Store token and user
+      sessionStorage.setItem("roommateToken", token);
+      sessionStorage.setItem(
+        "roommateUser",
+        JSON.stringify(user)
+      );
+
+      // Update AuthContext
+      setUser(user);
+
+      // Show success message
+      await Swal.fire({
+        icon: "success",
+        title: "Login successful",
+        text: `Welcome back, ${user.name}!`,
+        timer: 1200,
+        showConfirmButton: false,
       });
 
-      return;
-    }
-
-    // -------------------------------------------
-    // Login successful
-    // -------------------------------------------
-    Swal.fire({
-      icon: "success",
-      title: "Login successful",
-      text: `Welcome back, ${result.user.name}!`,
-      timer: 1200,
-      showConfirmButton: false,
-    }).then(() => {
-      const role = result.user.role;
-
-      if (role === "admin") {
+      // Navigate based on role
+      if (user.role === "admin") {
         navigate("/admin");
-      } else if (role === "lister") {
+      } else if (user.role === "lister") {
         navigate("/lister");
       } else {
         navigate("/");
       }
-    });
+
+    } catch (error) {
+      console.log("Login error:", error);
+      console.log("Backend response:", error.response?.data);
+
+      Swal.fire({
+        icon: "error",
+        title: "Login failed",
+        text:
+          error.response?.data?.message ||
+          error.message ||
+          "Please check your email and password.",
+      });
+    }
   };
 
   return (
     <div className="container-page grid min-h-[75vh] place-items-center py-12">
-
       <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-lg dark:border-slate-800 dark:bg-slate-900">
 
         <p className="text-sm font-black uppercase tracking-widest text-teal-700">
@@ -152,8 +128,6 @@ export default function Login() {
           Access your room search, listings and account.
         </p>
 
-        {/* Login Form */}
-
         <form
           onSubmit={submit}
           noValidate
@@ -161,7 +135,6 @@ export default function Login() {
         >
 
           {/* Email */}
-
           <div>
             <label className="mb-1 block text-sm font-bold">
               Email
@@ -169,9 +142,7 @@ export default function Login() {
 
             <input
               value={email}
-              onChange={(e) =>
-                setEmail(e.target.value)
-              }
+              onChange={(e) => setEmail(e.target.value)}
               type="email"
               placeholder="example@gmail.com"
               className="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-teal-600 dark:border-slate-700 dark:bg-slate-950"
@@ -179,7 +150,6 @@ export default function Login() {
           </div>
 
           {/* Password */}
-
           <div>
             <label className="mb-1 block text-sm font-bold">
               Password
@@ -187,17 +157,14 @@ export default function Login() {
 
             <input
               value={password}
-              onChange={(e) =>
-                setPassword(e.target.value)
-              }
+              onChange={(e) => setPassword(e.target.value)}
               type="password"
               placeholder="Enter your password"
               className="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-teal-600 dark:border-slate-700 dark:bg-slate-950"
             />
           </div>
 
-          {/* Login Button */}
-
+          {/* Login button */}
           <button
             type="submit"
             className="w-full rounded-xl bg-teal-700 py-3 font-black text-white hover:bg-teal-800"
@@ -207,11 +174,8 @@ export default function Login() {
 
         </form>
 
-        {/* Register Link */}
-
         <p className="mt-6 text-center text-sm text-slate-500">
           New here?{" "}
-
           <Link
             className="font-bold text-teal-700"
             to="/register"

@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
-import { useAuth } from "../../../ContextAPI/AuthContext";
+import { registerUserAPI } from "../../../Services/APIServices";
 
 export default function Register() {
   const [form, setForm] = useState({
@@ -12,12 +12,9 @@ export default function Register() {
     role: "user",
   });
 
-  const { register } = useAuth();
   const navigate = useNavigate();
 
-  // ---------------------------------------------
-  // Handle input changes
-  // ---------------------------------------------
+ 
   const change = (e) => {
     setForm({
       ...form,
@@ -25,18 +22,14 @@ export default function Register() {
     });
   };
 
-  // ---------------------------------------------
-  // Email validation
-  // ---------------------------------------------
+  
   const validateEmail = (email) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     return emailRegex.test(email);
   };
 
-  // ---------------------------------------------
-  // Password validation
-  // ---------------------------------------------
+  
   const validatePassword = (password) => {
     const passwordRegex =
       /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
@@ -44,18 +37,14 @@ export default function Register() {
     return passwordRegex.test(password);
   };
 
-  // ---------------------------------------------
-  // Form submission
-  // ---------------------------------------------
-  const submit = (e) => {
+  
+  const submit = async (e) => {
     e.preventDefault();
 
     const cleanName = form.name.trim();
     const cleanEmail = form.email.trim().toLowerCase();
 
-    // -------------------------------------------
-    // Name validation
-    // -------------------------------------------
+    
     if (!cleanName) {
       return Swal.fire({
         icon: "warning",
@@ -72,9 +61,7 @@ export default function Register() {
       });
     }
 
-    // -------------------------------------------
-    // Email validation
-    // -------------------------------------------
+    
     if (!cleanEmail) {
       return Swal.fire({
         icon: "warning",
@@ -91,9 +78,7 @@ export default function Register() {
       });
     }
 
-    // -------------------------------------------
-    // Password validation
-    // -------------------------------------------
+    
     if (!form.password) {
       return Swal.fire({
         icon: "warning",
@@ -111,42 +96,44 @@ export default function Register() {
       });
     }
 
-    // -------------------------------------------
-    // Register user
-    // -------------------------------------------
-    const result = register(
-      cleanName,
-      cleanEmail,
-      form.password,
-      form.role
-    );
+    
+    try {
+      const response = await registerUserAPI({
+        name: cleanName,
+        email: cleanEmail,
+        password: form.password,
+        role: form.role,
+      });
 
-    // -------------------------------------------
-    // Registration failed
-    // -------------------------------------------
-    if (!result.success) {
-      return Swal.fire({
+      console.log(response.data);
+
+      
+      Swal.fire({
+        icon: "success",
+        title: "Account created",
+        text:
+          form.role === "lister"
+            ? "Your room lister account has been created. Please login to continue."
+            : "Your account has been created. Please login to continue.",
+        timer: 1500,
+        showConfirmButton: false,
+      }).then(() => {
+        navigate("/login");
+      });
+
+    } catch (error) {
+
+      
+      console.log("Registration error:", error);
+
+      Swal.fire({
         icon: "error",
         title: "Registration failed",
-        text: result.message,
+        text:
+          error.response?.data?.message ||
+          "Registration failed. Please try again.",
       });
     }
-
-    // -------------------------------------------
-    // Registration successful
-    // -------------------------------------------
-    Swal.fire({
-      icon: "success",
-      title: "Account created",
-      text:
-        form.role === "lister"
-          ? "Your room lister account has been created. Please login to continue."
-          : "Your account has been created. Please login to continue.",
-      timer: 1500,
-      showConfirmButton: false,
-    }).then(() => {
-      navigate("/login");
-    });
   };
 
   return (
@@ -201,7 +188,7 @@ export default function Register() {
               type="text"
               value={form.email}
               onChange={change}
-              
+              placeholder="Enter your email"
               className="w-full rounded-xl border border-slate-300 px-4 py-3 dark:border-slate-700 dark:bg-slate-950"
             />
 

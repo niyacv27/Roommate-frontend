@@ -1,3 +1,4 @@
+
 import {
   createContext,
   useContext,
@@ -7,9 +8,7 @@ import {
 
 const AuthContext = createContext();
 
-// ---------------------------------------------
-// Predefined Admin Account
-// ---------------------------------------------
+
 const ADMIN_ACCOUNT = {
   id: "admin-001",
   name: "Platform Admin",
@@ -19,9 +18,7 @@ const ADMIN_ACCOUNT = {
   status: "active",
 };
 
-// ---------------------------------------------
-// Email Validation
-// ---------------------------------------------
+
 const isValidEmail = (email) => {
   const emailRegex =
     /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
@@ -29,13 +26,7 @@ const isValidEmail = (email) => {
   return emailRegex.test(email);
 };
 
-// ---------------------------------------------
-// Password Validation
-// Minimum 6 characters
-// At least one uppercase
-// At least one lowercase
-// At least one number
-// ---------------------------------------------
+
 const isValidPassword = (password) => {
   const passwordRegex =
     /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}$/;
@@ -43,26 +34,24 @@ const isValidPassword = (password) => {
   return passwordRegex.test(password);
 };
 
+
 export function AuthProvider({ children }) {
 
-  // ---------------------------------------------
-  // Check whether someone is already logged in
-  // ---------------------------------------------
+  // Load existing user from sessionStorage
   const [user, setUser] = useState(() => {
+    try {
+      const savedUser =
+        sessionStorage.getItem("roommateUser");
 
-    const savedUser =
-      sessionStorage.getItem("roommateUser");
-
-    return savedUser
-      ? JSON.parse(savedUser)
-      : null;
+      return savedUser ? JSON.parse(savedUser) : null;
+    } catch (error) {
+      console.log("Error loading saved user:", error);
+      return null;
+    }
   });
 
-  // ---------------------------------------------
-  // Store/remove logged-in user
-  // ---------------------------------------------
+ 
   useEffect(() => {
-
     if (user) {
       sessionStorage.setItem(
         "roommateUser",
@@ -71,14 +60,10 @@ export function AuthProvider({ children }) {
     } else {
       sessionStorage.removeItem("roommateUser");
     }
-
   }, [user]);
 
-  // ---------------------------------------------
-  // Get registered users
-  // ---------------------------------------------
+  
   const getRegisteredUsers = () => {
-
     const savedUsers =
       localStorage.getItem("rr_users");
 
@@ -87,18 +72,10 @@ export function AuthProvider({ children }) {
       : [];
   };
 
-  // =============================================
-  // LOGIN
-  // =============================================
-
+  
   const login = (email, password) => {
-
     const normalizedEmail =
       email.trim().toLowerCase();
-
-    // -------------------------------------------
-    // Validate email
-    // -------------------------------------------
 
     if (!normalizedEmail) {
       return {
@@ -114,10 +91,6 @@ export function AuthProvider({ children }) {
       };
     }
 
-    // -------------------------------------------
-    // Validate password
-    // -------------------------------------------
-
     if (!password) {
       return {
         success: false,
@@ -128,21 +101,15 @@ export function AuthProvider({ children }) {
     if (!isValidPassword(password)) {
       return {
         success: false,
-        message:
-          "Password must contain at least 6 characters, one uppercase letter, one lowercase letter and one number.",
+        message: "Password must contain at least 6 characters, one uppercase letter, one lowercase letter and one number.",
       };
     }
 
-    // ===========================================
-    // CHECK ADMIN
-    // ===========================================
-
+    // Check admin
     if (
-      normalizedEmail ===
-        ADMIN_ACCOUNT.email &&
+      normalizedEmail === ADMIN_ACCOUNT.email &&
       password === ADMIN_ACCOUNT.password
     ) {
-
       const adminUser = {
         id: ADMIN_ACCOUNT.id,
         name: ADMIN_ACCOUNT.name,
@@ -151,7 +118,6 @@ export function AuthProvider({ children }) {
         status: ADMIN_ACCOUNT.status,
       };
 
-      // Only LOGIN sets the user
       setUser(adminUser);
 
       return {
@@ -160,48 +126,28 @@ export function AuthProvider({ children }) {
       };
     }
 
-    // ===========================================
-    // CHECK NORMAL USERS / Listers
-    // ===========================================
-
+    // Check old localStorage users
     const users = getRegisteredUsers();
 
     const existingUser = users.find(
       (u) =>
-        u.email.toLowerCase() ===
-          normalizedEmail &&
+        u.email.toLowerCase() === normalizedEmail &&
         u.password === password
     );
 
-    // -------------------------------------------
-    // User not found
-    // -------------------------------------------
-
     if (!existingUser) {
-
       return {
         success: false,
         message: "Invalid email or password.",
       };
     }
 
-    // -------------------------------------------
-    // Check blocked user
-    // -------------------------------------------
-
     if (existingUser.status === "blocked") {
-
       return {
         success: false,
-        message:
-          "Your account has been blocked by the administrator.",
+        message: "Your account has been blocked by the administrator.",
       };
     }
-
-    // -------------------------------------------
-    // Create session user
-    // Do NOT include password
-    // -------------------------------------------
 
     const loggedInUser = {
       id: existingUser.id,
@@ -211,7 +157,6 @@ export function AuthProvider({ children }) {
       status: existingUser.status,
     };
 
-    // Login the user
     setUser(loggedInUser);
 
     return {
@@ -220,27 +165,18 @@ export function AuthProvider({ children }) {
     };
   };
 
-  // =============================================
-  // REGISTER
-  // =============================================
-
+  
   const register = (
     name,
     email,
     password,
     role = "user"
   ) => {
-
     const cleanName = name.trim();
     const normalizedEmail =
       email.trim().toLowerCase();
 
-    // -------------------------------------------
-    // Name validation
-    // -------------------------------------------
-
     if (!cleanName) {
-
       return {
         success: false,
         message: "Please enter your full name.",
@@ -248,147 +184,66 @@ export function AuthProvider({ children }) {
     }
 
     if (cleanName.length < 3) {
-
       return {
         success: false,
-        message:
-          "Name must contain at least 3 characters.",
+        message: "Name must contain at least 3 characters.",
       };
     }
 
-    // -------------------------------------------
-    // Email validation
-    // -------------------------------------------
-
-    if (!normalizedEmail) {
-
+    if (!normalizedEmail || !isValidEmail(normalizedEmail)) {
       return {
         success: false,
-        message: "Please enter your email address.",
+        message: "Please enter a valid email address.",
       };
     }
 
-    if (!isValidEmail(normalizedEmail)) {
-
+    if (!password || !isValidPassword(password)) {
       return {
         success: false,
-        message:
-          "Please enter a valid email address.",
+        message: "Password must contain at least 6 characters, one uppercase letter, one lowercase letter and one number.",
       };
     }
 
-    // -------------------------------------------
-    // Password validation
-    // -------------------------------------------
-
-    if (!password) {
-
+    if (normalizedEmail === ADMIN_ACCOUNT.email) {
       return {
         success: false,
-        message: "Please enter a password.",
+        message: "This email is reserved for the platform administrator.",
       };
     }
-
-    if (!isValidPassword(password)) {
-
-      return {
-        success: false,
-        message:
-          "Password must contain at least 6 characters, one uppercase letter, one lowercase letter and one number.",
-      };
-    }
-
-    // -------------------------------------------
-    // Prevent admin account registration
-    // -------------------------------------------
-
-    if (
-      normalizedEmail ===
-      ADMIN_ACCOUNT.email
-    ) {
-
-      return {
-        success: false,
-        message:
-          "This email is reserved for the platform administrator.",
-      };
-    }
-
-    // -------------------------------------------
-    // Get existing users
-    // -------------------------------------------
 
     const users = getRegisteredUsers();
 
-    // -------------------------------------------
-    // Check duplicate email
-    // -------------------------------------------
-
     const emailExists = users.some(
       (u) =>
-        u.email.toLowerCase() ===
-        normalizedEmail
+        u.email.toLowerCase() === normalizedEmail
     );
 
     if (emailExists) {
-
       return {
         success: false,
-        message:
-          "An account with this email already exists.",
+        message: "An account with this email already exists.",
       };
     }
 
-    // -------------------------------------------
-    // Create new user
-    // -------------------------------------------
-
     const newUser = {
       id: `user-${Date.now()}`,
-
       name: cleanName,
-
       email: normalizedEmail,
-
       password: password,
-
-      role:
-        role === "lister"
-          ? "lister"
-          : "user",
-
+      role: role === "lister" ? "lister" : "user",
       status: "active",
-
-      createdAt:
-        new Date().toISOString(),
+      createdAt: new Date().toISOString(),
     };
 
-    // -------------------------------------------
-    // Save registered user
-    // -------------------------------------------
-
-    const updatedUsers = [
-      ...users,
-      newUser,
-    ];
+    const updatedUsers = [...users, newUser];
 
     localStorage.setItem(
       "rr_users",
       JSON.stringify(updatedUsers)
     );
 
-    // IMPORTANT:
-    // Do NOT call setUser() here.
-    //
-    // Registration creates the account only.
-    // The user must login separately.
-    // -------------------------------------------
-
     return {
       success: true,
-
-      // Return the created user information
-      // without logging them in.
       user: {
         id: newUser.id,
         name: newUser.name,
@@ -399,28 +254,24 @@ export function AuthProvider({ children }) {
     };
   };
 
-  // =============================================
-  // LOGOUT
-  // =============================================
-
+  
   const logout = () => {
     setUser(null);
+
+    sessionStorage.removeItem("roommateToken");
+    sessionStorage.removeItem("roommateUser");
   };
 
-  // =============================================
-  // CONTEXT
-  // =============================================
-
+  
   return (
     <AuthContext.Provider
       value={{
         user,
+        setUser,
         login,
         register,
         logout,
 
-        // Expose admin credentials for the
-        // frontend prototype if needed.
         adminAccount: {
           email: ADMIN_ACCOUNT.email,
           password: ADMIN_ACCOUNT.password,
@@ -432,9 +283,4 @@ export function AuthProvider({ children }) {
   );
 }
 
-// =============================================
-// Custom Hook
-// =============================================
-
-export const useAuth = () =>
-  useContext(AuthContext);
+export const useAuth = () => useContext(AuthContext);

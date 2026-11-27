@@ -27,9 +27,7 @@ export default function RoomDetails() {
 
   const { user } = useAuth();
 
-  // ==================================================
-  // FIND ROOM
-  // ==================================================
+  
 
   const room = rooms.find(
     (r) =>
@@ -37,9 +35,7 @@ export default function RoomDetails() {
       String(id)
   );
 
-  // ==================================================
-  // STATES
-  // ==================================================
+  
 
   const [
     currentImage,
@@ -56,9 +52,7 @@ export default function RoomDetails() {
     setLoadingRequest,
   ] = useState(true);
 
-  // ==================================================
-  // CHECK REQUEST
-  // ==================================================
+  
 
   useEffect(() => {
 
@@ -89,12 +83,7 @@ export default function RoomDetails() {
     getRoomRequest,
   ]);
 
-  // ==================================================
-  // IMPORTANT:
-  // When AppContext request changes,
-  // update RoomDetails request.
-  // ==================================================
-
+  
   useEffect(() => {
 
     if (!user || !room) {
@@ -119,9 +108,7 @@ export default function RoomDetails() {
     getRoomRequest,
   ]);
 
-  // ==================================================
-  // ROOM NOT FOUND
-  // ==================================================
+  
 
   if (!room) {
 
@@ -143,9 +130,7 @@ export default function RoomDetails() {
     );
   }
 
-  // ==================================================
-  // PHOTOS
-  // ==================================================
+  
 
   const photos = [
     ...(room.outsidePhotos || []),
@@ -155,10 +140,7 @@ export default function RoomDetails() {
   const hasPhotos =
     photos.length > 0;
 
-  // ==================================================
-  // IMAGE CONTROLS
-  // ==================================================
-
+ 
   const previousImage =
     () => {
 
@@ -182,10 +164,7 @@ export default function RoomDetails() {
       );
     };
 
-  // ==================================================
-  // SEND INTEREST
-  // ==================================================
-
+ 
   const interest = () => {
 
     if (!user) {
@@ -265,9 +244,7 @@ export default function RoomDetails() {
       status:
         "pending",
 
-      // ==========================================
-      // TOKEN AMOUNT
-      // ==========================================
+      
 
       paymentAmount:
         Number(
@@ -300,10 +277,7 @@ export default function RoomDetails() {
     );
   };
 
-  // ==================================================
-  // TOKEN PAYMENT
-  // ==================================================
-
+ 
   const deposit = async () => {
 
     if (!user) {
@@ -391,9 +365,7 @@ export default function RoomDetails() {
       return;
     }
 
-    // ===============================================
-    // FRONTEND-ONLY PAYMENT
-    // ===============================================
+    
 
     const paymentReference =
       `RR-${Date.now()}`;
@@ -455,10 +427,7 @@ export default function RoomDetails() {
     });
   };
 
-  // ==================================================
-  // INTEREST BUTTON
-  // ==================================================
-
+  
   const getInterestButtonText =
     () => {
 
@@ -492,9 +461,7 @@ export default function RoomDetails() {
       return "Send Roommate Interest";
     };
 
-  // ==================================================
-  // RENDER
-  // ==================================================
+  
 
   return (
 
@@ -511,9 +478,7 @@ export default function RoomDetails() {
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[1.7fr_0.9fr]">
 
-        {/* =================================================
-            LEFT
-        ================================================= */}
+        
 
         <div>
 
@@ -670,9 +635,7 @@ export default function RoomDetails() {
 
         </div>
 
-        {/* =================================================
-            RIGHT
-        ================================================= */}
+        
 
         <aside className="rounded-2xl border bg-white p-7 shadow-sm dark:border-slate-800 dark:bg-slate-900">
 
@@ -713,9 +676,7 @@ export default function RoomDetails() {
             {room.requirements}
           </p>
 
-          {/* =================================================
-              REQUEST STATUS
-          ================================================= */}
+        
 
           {user &&
             request && (
@@ -787,9 +748,7 @@ export default function RoomDetails() {
 
             )}
 
-          {/* =================================================
-              BUTTONS
-          ================================================= */}
+         
 
           <div className="mt-7 space-y-3">
 

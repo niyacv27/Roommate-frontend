@@ -14,12 +14,7 @@ export default function AdminRooms() {
 
   const [currentPage, setCurrentPage] = useState(1);
 
-  /*
-   * Admin should see rooms that have
-   * actually entered the review process.
-   *
-   * Draft rooms are still with the lister.
-   */
+  
   const submittedRooms = rooms.filter(
     (room) =>
       room.status === "pending" ||
@@ -48,9 +43,7 @@ export default function AdminRooms() {
     }
   }, [currentPage, totalPages]);
 
-  /* =====================================================
-     APPROVE / REJECT
-  ===================================================== */
+  
 
   const handleAction = async (room, status) => {
     const isApproving = status === "approved";
@@ -106,10 +99,7 @@ export default function AdminRooms() {
     }
   };
 
-  /* =====================================================
-     DELETE
-  ===================================================== */
-
+  
   const handleDelete = async (room) => {
     const result = await Swal.fire({
       title: "Delete this listing?",
@@ -142,9 +132,7 @@ export default function AdminRooms() {
     });
   };
 
-  /* =====================================================
-     STATUS HELPERS
-  ===================================================== */
+  
 
   const getStatusLabel = (status) => {
     if (status === "pending") {
@@ -186,9 +174,6 @@ export default function AdminRooms() {
     };
   };
 
-  /* =====================================================
-     PAGE NUMBERS
-  ===================================================== */
 
   const pageNumbers = [];
 
@@ -199,9 +184,7 @@ export default function AdminRooms() {
   return (
     <div className="container-page py-10 md:py-12">
 
-      {/* =================================================
-          PAGE HEADER
-      ================================================= */}
+     
 
       <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
 
@@ -235,9 +218,7 @@ export default function AdminRooms() {
         </div>
       </div>
 
-      {/* =================================================
-          SUMMARY CARDS
-      ================================================= */}
+     
 
       <div className="mt-8 grid gap-4 sm:grid-cols-3">
 
@@ -336,9 +317,7 @@ export default function AdminRooms() {
 
       </div>
 
-      {/* =================================================
-          ROOM LIST
-      ================================================= */}
+      
 
       <div className="mt-10 space-y-7">
 
@@ -362,9 +341,6 @@ export default function AdminRooms() {
                 className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-slate-800 dark:bg-slate-900"
               >
 
-                {/* =================================================
-                    TOP COLOR BAR
-                ================================================= */}
 
                 <div
                   className={`h-1.5 w-full ${
@@ -378,9 +354,6 @@ export default function AdminRooms() {
 
                 <div className="p-5 md:p-7">
 
-                  {/* =================================================
-                      TOP HEADER
-                  ================================================= */}
 
                   <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
 
@@ -404,7 +377,7 @@ export default function AdminRooms() {
 
                       </div>
 
-                      {/* Title / Basic Info */}
+                      
 
                       <div className="min-w-0">
 
@@ -458,9 +431,7 @@ export default function AdminRooms() {
 
                     </div>
 
-                    {/* =================================================
-                        ACTION BUTTONS
-                    ================================================= */}
+                  
 
                     <div className="flex flex-wrap gap-2 lg:justify-end">
 
@@ -508,9 +479,7 @@ export default function AdminRooms() {
 
                   </div>
 
-                  {/* =================================================
-                      LISTER INFORMATION
-                  ================================================= */}
+                  
 
                   <div className="mt-6 grid gap-4 md:grid-cols-2">
 
@@ -566,9 +535,6 @@ export default function AdminRooms() {
 
                   </div>
 
-                  {/* =================================================
-                      DESCRIPTION
-                  ================================================= */}
 
                   {room.description && (
                     <div className="mt-6">
@@ -590,9 +556,6 @@ export default function AdminRooms() {
                     </div>
                   )}
 
-                  {/* =================================================
-                      ROOMMATE REQUIREMENT
-                  ================================================= */}
 
                   {room.requirements && (
                     <div className="mt-6 rounded-2xl border border-teal-100 bg-teal-50/60 p-5 dark:border-teal-900/50 dark:bg-teal-950/20">
@@ -620,9 +583,7 @@ export default function AdminRooms() {
                     </div>
                   )}
 
-                  {/* =================================================
-                      ROOM DETAILS
-                  ================================================= */}
+                  
 
                   <div className="mt-6">
 
@@ -691,9 +652,7 @@ export default function AdminRooms() {
 
                   </div>
 
-                  {/* =================================================
-                      ROOM PHOTOS
-                  ================================================= */}
+                 
 
                   {(room.outsidePhotos?.length >
                     0 ||
@@ -815,9 +774,6 @@ export default function AdminRooms() {
                     </div>
                   )}
 
-                  {/* =================================================
-                      BOTTOM ACTION BAR
-                  ================================================= */}
 
                   <div className="mt-7 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/50 sm:flex-row sm:items-center sm:justify-between">
 
@@ -892,9 +848,6 @@ export default function AdminRooms() {
 
         ) : (
 
-          /* =================================================
-             EMPTY STATE
-          ================================================= */
 
           <div className="rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center dark:border-slate-700 dark:bg-slate-900">
 
@@ -918,10 +871,7 @@ export default function AdminRooms() {
 
       </div>
 
-      {/* =================================================
-          PAGINATION
-      ================================================= */}
-
+      
       {totalPages > 1 && (
         <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
 
@@ -981,9 +931,6 @@ export default function AdminRooms() {
         </div>
       )}
 
-      {/* =================================================
-          RECORD INFO
-      ================================================= */}
 
       {submittedRooms.length > 0 && (
         <p className="mt-5 text-center text-xs font-medium text-slate-400">

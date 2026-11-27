@@ -10,24 +10,16 @@ export default function AdminUsers() {
 
   const [currentPage, setCurrentPage] = useState(1);
 
-  // IDs of users hidden from this admin page only
+ 
   const [deletedUserIds, setDeletedUserIds] = useState([]);
 
-  // IDs of users blocked from this admin page only
   const [blockedUserIds, setBlockedUserIds] = useState([]);
 
-  /*
-   * Remove deleted users from the list.
-   *
-   * IMPORTANT:
-   * We are NOT changing the users state from AppContext.
-   * Therefore localStorage is not changed.
-   */
+ 
   const visibleUsers = users.filter(
     (user) => !deletedUserIds.includes(user.id)
   );
 
-  // Pagination calculations
   const totalPages = Math.ceil(
     visibleUsers.length / recordsPerPage
   );
@@ -40,10 +32,7 @@ export default function AdminUsers() {
     startIndex + recordsPerPage
   );
 
-  /*
-   * If deleting a user causes the current page
-   * to become invalid, move to the previous page.
-   */
+ 
   useEffect(() => {
     if (
       currentPage > totalPages &&
@@ -60,7 +49,7 @@ export default function AdminUsers() {
     pageNumbers.push(i);
   }
 
-  // Block / Unblock user
+  
   const toggleBlockUser = (user) => {
     const isBlocked = blockedUserIds.includes(user.id);
 
@@ -92,7 +81,7 @@ export default function AdminUsers() {
     }
   };
 
-  // Delete user from THIS PAGE ONLY
+ 
   const deleteUser = (user) => {
     Swal.fire({
       title: "Delete this user from the page?",
@@ -109,7 +98,7 @@ export default function AdminUsers() {
           user.id,
         ]);
 
-        // If deleted user was blocked, remove that ID too
+        
         setBlockedUserIds((prev) =>
           prev.filter((id) => id !== user.id)
         );

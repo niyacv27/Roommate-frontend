@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 export default function RoomCard({ room }) {
 
-  // Get the first available room image
+  
   const mainPhoto =
     room.outsidePhotos?.length > 0
       ? room.outsidePhotos[0]
@@ -24,10 +24,7 @@ export default function RoomCard({ room }) {
   return (
     <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900">
 
-      {/* =====================================================
-          ROOM IMAGE
-      ====================================================== */}
-
+     
       <div className="relative h-56 w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
 
         {mainPhoto ? (
@@ -61,9 +58,6 @@ export default function RoomCard({ room }) {
 
       </div>
 
-      {/* =====================================================
-          ROOM INFORMATION
-      ====================================================== */}
 
       <div className="p-5">
 
@@ -122,9 +116,7 @@ export default function RoomCard({ room }) {
           </div>
         )}
 
-        {/* =================================================
-            LISTER INFORMATION
-        ================================================== */}
+        
 
         <div className="mt-5 rounded-xl bg-slate-50 p-3 dark:bg-slate-800">
 
@@ -156,10 +148,7 @@ export default function RoomCard({ room }) {
 
         </div>
 
-        {/* =================================================
-            VIEW DETAILS
-        ================================================== */}
-
+        
         <Link
           to={`/rooms/${room.id}`}
           className="mt-5 block w-full rounded-xl bg-teal-700 py-3 text-center text-sm font-black text-white transition hover:bg-teal-800"

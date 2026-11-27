@@ -15,9 +15,7 @@ export default function Roommates() {
   const [search, setSearch] = useState("");
   const [budget, setBudget] = useState("");
 
-  // =====================================================
-  // BUILD ROOMMATE LIST
-  // =====================================================
+  
 
   const roommates = useMemo(() => {
 
@@ -28,8 +26,7 @@ export default function Roommates() {
 
     return registeredUsers.map((person, index) => {
 
-      // Use profile information if available.
-      // Otherwise provide safe default values.
+     
       const city =
         person.city ||
         person.location ||
@@ -66,9 +63,7 @@ export default function Roommates() {
 
   }, [users, user]);
 
-  // =====================================================
-  // SEARCH + BUDGET FILTER
-  // =====================================================
+ 
 
   const filtered = roommates.filter((person) => {
 
@@ -90,10 +85,7 @@ export default function Roommates() {
     return matchesSearch && matchesBudget;
   });
 
-  // =====================================================
-  // SEND INTEREST
-  // =====================================================
-
+ 
   const request = (person) => {
 
     if (!user) {
@@ -121,9 +113,7 @@ export default function Roommates() {
   return (
     <div className="container-page py-12">
 
-      {/* =================================================
-          HEADER
-      ================================================== */}
+     
 
       <p className="text-sm font-black uppercase tracking-widest text-teal-700">
         Compatibility matching
@@ -138,9 +128,7 @@ export default function Roommates() {
         before sending an interest request.
       </p>
 
-      {/* =================================================
-          FILTERS
-      ================================================== */}
+      
 
       <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
 
@@ -180,9 +168,7 @@ export default function Roommates() {
 
       </div>
 
-      {/* =================================================
-          ROOMMATE COUNT
-      ================================================== */}
+      
 
       <div className="mt-8 flex items-center justify-between">
 
@@ -198,9 +184,7 @@ export default function Roommates() {
 
       </div>
 
-      {/* =================================================
-          ROOMMATE CARDS
-      ================================================== */}
+      
 
       {filtered.length > 0 ? (
 
@@ -329,9 +313,7 @@ export default function Roommates() {
 }
 
 
-// =========================================================
-// SIMPLE MATCH CALCULATION
-// =========================================================
+
 
 function calculateMatch(person, currentUser) {
 

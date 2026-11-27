@@ -30,10 +30,7 @@ export default function Requests() {
       user?.id
     );
 
-  // ==================================================
-  // APPROVE
-  // ==================================================
-
+  
   const handleApprove =
     (requestId) => {
 
@@ -48,10 +45,7 @@ export default function Requests() {
       );
     };
 
-  // ==================================================
-  // REJECT
-  // ==================================================
-
+  
   const handleReject =
     (requestId) => {
 
@@ -97,10 +91,7 @@ export default function Requests() {
       );
     };
 
-  // ==================================================
-  // RENDER
-  // ==================================================
-
+  
   return (
 
     <div className="container-page py-12">

@@ -8,9 +8,7 @@ import {
 const AppContext = createContext();
 
 export function AppProvider({ children }) {
-  /* =====================================================
-     ROOMS
-  ===================================================== */
+  
 
   const [rooms, setRooms] = useState(() => {
     const saved = localStorage.getItem("rr_rooms");
@@ -18,30 +16,21 @@ export function AppProvider({ children }) {
     return saved ? JSON.parse(saved) : [];
   });
 
-  /* =====================================================
-     USERS
-  ===================================================== */
-
+ 
   const [users, setUsers] = useState(() => {
     const saved = localStorage.getItem("rr_users");
 
     return saved ? JSON.parse(saved) : [];
   });
 
-  /* =====================================================
-     INTEREST REQUESTS
-  ===================================================== */
-
+ 
   const [requests, setRequests] = useState(() => {
     const saved = localStorage.getItem("rr_requests");
 
     return saved ? JSON.parse(saved) : [];
   });
 
-  /* =====================================================
-     NOTIFICATIONS
-  ===================================================== */
-
+ 
   const [notifications, setNotifications] = useState(() => {
     const saved =
       localStorage.getItem("rr_notifications");
@@ -49,17 +38,13 @@ export function AppProvider({ children }) {
     return saved ? JSON.parse(saved) : [];
   });
 
-  /* =====================================================
-     DARK MODE
-  ===================================================== */
+ 
 
   const [darkMode, setDarkMode] = useState(
     localStorage.getItem("rr_dark") === "true"
   );
 
-  /* =====================================================
-     SAVE ROOMS
-  ===================================================== */
+  
 
   useEffect(() => {
     localStorage.setItem(
@@ -68,10 +53,7 @@ export function AppProvider({ children }) {
     );
   }, [rooms]);
 
-  /* =====================================================
-     SAVE USERS
-  ===================================================== */
-
+ 
   useEffect(() => {
     localStorage.setItem(
       "rr_users",
@@ -79,10 +61,7 @@ export function AppProvider({ children }) {
     );
   }, [users]);
 
-  /* =====================================================
-     SAVE REQUESTS
-  ===================================================== */
-
+ 
   useEffect(() => {
     localStorage.setItem(
       "rr_requests",
@@ -90,9 +69,7 @@ export function AppProvider({ children }) {
     );
   }, [requests]);
 
-  /* =====================================================
-     SAVE NOTIFICATIONS
-  ===================================================== */
+  
 
   useEffect(() => {
     localStorage.setItem(
@@ -101,9 +78,7 @@ export function AppProvider({ children }) {
     );
   }, [notifications]);
 
-  /* =====================================================
-     DARK MODE
-  ===================================================== */
+ 
 
   useEffect(() => {
     localStorage.setItem(
@@ -117,9 +92,7 @@ export function AppProvider({ children }) {
     );
   }, [darkMode]);
 
-  /* =====================================================
-     ADD ROOM
-  ===================================================== */
+  
 
   const addRoom = (roomData) => {
     const newRoom = {
@@ -129,10 +102,7 @@ export function AppProvider({ children }) {
         roomData.id ||
         `room-${Date.now()}`,
 
-      /*
-       * A newly created room is always
-       * saved as a draft.
-       */
+    
       status: "draft",
 
       createdAt:
@@ -148,14 +118,7 @@ export function AppProvider({ children }) {
     return newRoom;
   };
 
-  /* =====================================================
-     UPDATE ROOM
-
-     IMPORTANT:
-     If status is undefined, we DO NOT overwrite
-     the existing status.
-  ===================================================== */
-
+ 
   const updateRoom = (
     roomId,
     updatedData
@@ -169,10 +132,7 @@ export function AppProvider({ children }) {
           return room;
         }
 
-        /*
-         * Remove undefined values before
-         * merging the updated data.
-         */
+        
         const cleanedData =
           Object.fromEntries(
             Object.entries(
@@ -187,10 +147,7 @@ export function AppProvider({ children }) {
           ...room,
           ...cleanedData,
 
-          /*
-           * Existing status is preserved
-           * unless a real status was supplied.
-           */
+         
           status:
             cleanedData.status !==
             undefined
@@ -204,9 +161,7 @@ export function AppProvider({ children }) {
     );
   };
 
-  /* =====================================================
-     DELETE ROOM
-  ===================================================== */
+  
 
   const deleteRoom = (roomId) => {
     setRooms((prev) =>
@@ -218,13 +173,7 @@ export function AppProvider({ children }) {
     );
   };
 
-  /* =====================================================
-     SUBMIT ROOM FOR ADMIN APPROVAL
-
-     draft
-       ↓
-     pending
-  ===================================================== */
+ 
 
   const submitRoomForApproval = (
     roomId
@@ -251,14 +200,7 @@ export function AppProvider({ children }) {
     });
   };
 
-  /* =====================================================
-     ADMIN APPROVE ROOM
-
-     pending
-       ↓
-     approved
-  ===================================================== */
-
+  
   const approveRoom = (
     roomId
   ) => {
@@ -284,13 +226,7 @@ export function AppProvider({ children }) {
     });
   };
 
-  /* =====================================================
-     ADMIN REJECT ROOM
-
-     pending
-       ↓
-     rejected
-  ===================================================== */
+  
 
   const rejectRoom = (
     roomId
@@ -317,12 +253,7 @@ export function AppProvider({ children }) {
     });
   };
 
-  /* =====================================================
-     BACKWARD COMPATIBILITY
-
-     Your AdminRooms currently uses
-     updateRoomStatus().
-  ===================================================== */
+  
 
   const updateRoomStatus = (
     roomId,
@@ -341,9 +272,7 @@ export function AppProvider({ children }) {
     );
   };
 
-  /* =====================================================
-     USER FUNCTIONS
-  ===================================================== */
+  
 
   const updateUser = (
     userId,
@@ -377,10 +306,7 @@ export function AppProvider({ children }) {
     );
   };
 
-  /* =====================================================
-     NOTIFICATIONS
-  ===================================================== */
-
+  
   const addNotification = (
     notification
   ) => {
@@ -413,10 +339,7 @@ export function AppProvider({ children }) {
       );
     };
 
-  /* =====================================================
-     CREATE INTEREST REQUEST
-  ===================================================== */
-
+ 
   const createInterestRequest =
     (data) => {
       const existing =
@@ -500,9 +423,7 @@ export function AppProvider({ children }) {
       return newRequest;
     };
 
-  /* =====================================================
-     GET USER REQUESTS
-  ===================================================== */
+  
 
   const getUserRequests = (
     userId
@@ -516,9 +437,7 @@ export function AppProvider({ children }) {
     );
   };
 
-  /* =====================================================
-     GET LISTER REQUESTS
-  ===================================================== */
+  
 
   const getListerRequests = (
     listerId
@@ -532,10 +451,7 @@ export function AppProvider({ children }) {
     );
   };
 
-  /* =====================================================
-     GET ROOM REQUEST
-  ===================================================== */
-
+ 
   const getRoomRequest = (
     roomId,
     userId
@@ -553,10 +469,7 @@ export function AppProvider({ children }) {
     );
   };
 
-  /* =====================================================
-     APPROVE INTEREST
-  ===================================================== */
-
+ 
   const approveInterestRequest =
     (requestId) => {
       setRequests((prev) =>
@@ -580,9 +493,7 @@ export function AppProvider({ children }) {
       );
     };
 
-  /* =====================================================
-     REJECT INTEREST
-  ===================================================== */
+  
 
   const rejectInterestRequest =
     (requestId) => {
@@ -607,16 +518,7 @@ export function AppProvider({ children }) {
       );
     };
 
-  /* =====================================================
-     MARK TOKEN AS PAID
-     
-     This is used by MyRooms.jsx after the user
-     clicks "Proceed to Payment".
-
-     unpaid
-        ↓
-      paid
-  ===================================================== */
+ 
 
   const markTokenPaid = (
     requestId,
@@ -660,9 +562,7 @@ export function AppProvider({ children }) {
       paidAt,
     };
 
-    /* =================================================
-       UPDATE REACT STATE
-    ================================================= */
+   
 
     setRequests((prev) =>
       prev.map((request) =>
@@ -677,15 +577,7 @@ export function AppProvider({ children }) {
       )
     );
 
-    /* =================================================
-       SAVE IMMEDIATELY TO LOCAL STORAGE
-
-       This makes the payment available to:
-       - User
-       - Lister
-       - Admin
-       after page refresh.
-    ================================================= */
+   
 
     const updatedRequests =
       requests.map(
@@ -707,9 +599,7 @@ export function AppProvider({ children }) {
       )
     );
 
-    /* =================================================
-       ADD PAYMENT NOTIFICATION
-    ================================================= */
+    
 
     addNotification({
       title:
@@ -724,14 +614,7 @@ export function AppProvider({ children }) {
     return updatedRequest;
   };
 
-  /* =====================================================
-     PAY TOKEN
-
-     Kept for backward compatibility with any
-     existing component that still calls payToken().
-     
-     This now uses the same payment logic.
-  ===================================================== */
+  
 
   const payToken = (
     requestId
@@ -772,9 +655,7 @@ export function AppProvider({ children }) {
     );
   };
 
-  /* =====================================================
-     GET PAID REQUESTS
-  ===================================================== */
+  
 
   const getPaidRequests =
     () => {
@@ -785,17 +666,11 @@ export function AppProvider({ children }) {
       );
     };
 
-  /* =====================================================
-     CONTEXT VALUE
-  ===================================================== */
-
+  
   return (
     <AppContext.Provider
       value={{
-        /* =================================================
-           ROOMS
-        ================================================= */
-
+        
         rooms,
         setRooms,
 
@@ -810,9 +685,7 @@ export function AppProvider({ children }) {
 
         updateRoomStatus,
 
-        /* =================================================
-           USERS
-        ================================================= */
+       
 
         users,
         setUsers,
@@ -820,9 +693,7 @@ export function AppProvider({ children }) {
         updateUser,
         updateProfile,
 
-        /* =================================================
-           REQUESTS
-        ================================================= */
+       
 
         requests,
         setRequests,
@@ -835,9 +706,7 @@ export function AppProvider({ children }) {
         approveInterestRequest,
         rejectInterestRequest,
 
-        /* =================================================
-           PAYMENTS
-        ================================================= */
+       
 
         payToken,
 
@@ -845,9 +714,7 @@ export function AppProvider({ children }) {
 
         getPaidRequests,
 
-        /* =================================================
-           NOTIFICATIONS
-        ================================================= */
+       
 
         notifications,
         setNotifications,
@@ -855,9 +722,7 @@ export function AppProvider({ children }) {
         addNotification,
         markNotificationsRead,
 
-        /* =================================================
-           DARK MODE
-        ================================================= */
+        
 
         darkMode,
         setDarkMode,

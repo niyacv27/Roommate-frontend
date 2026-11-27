@@ -89,9 +89,7 @@ export default function UserNavbar() {
             Roommates
           </NavLink>
 
-          {/* ==========================================
-              NEW - MY ROOMS
-          ========================================== */}
+          
 
           {user?.role === "user" && (
 

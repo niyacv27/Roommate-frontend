@@ -35,10 +35,7 @@ export default function AddRoom() {
 
   const [editingRoomId, setEditingRoomId] = useState(null);
 
-  /* =====================================================
-     FORM CHANGE
-  ===================================================== */
-
+  
   const change = (e) => {
     setForm({
       ...form,
@@ -46,10 +43,7 @@ export default function AddRoom() {
     });
   };
 
-  /* =====================================================
-     BASE64 IMAGE CONVERSION
-  ===================================================== */
-
+ 
   const convertToBase64 = (file) => {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -62,9 +56,7 @@ export default function AddRoom() {
     });
   };
 
-  /* =====================================================
-     OUTSIDE PHOTOS
-  ===================================================== */
+  
 
   const handleOutsidePhotos = async (e) => {
     const files = Array.from(e.target.files);
@@ -84,10 +76,7 @@ export default function AddRoom() {
     }
   };
 
-  /* =====================================================
-     INSIDE PHOTOS
-  ===================================================== */
-
+  
   const handleInsidePhotos = async (e) => {
     const files = Array.from(e.target.files);
 
@@ -106,9 +95,6 @@ export default function AddRoom() {
     }
   };
 
-  /* =====================================================
-     REMOVE PHOTOS
-  ===================================================== */
 
   const removeOutsidePhoto = (index) => {
     setOutsidePhotos((prev) =>
@@ -122,10 +108,7 @@ export default function AddRoom() {
     );
   };
 
-  /* =====================================================
-     RESET FORM
-  ===================================================== */
-
+  
   const resetForm = () => {
     setForm({
       title: "",
@@ -145,9 +128,7 @@ export default function AddRoom() {
     setEditingRoomId(null);
   };
 
-  /* =====================================================
-     CREATE / UPDATE ROOM
-  ===================================================== */
+  
 
   const submit = (e) => {
     e.preventDefault();
@@ -197,17 +178,11 @@ export default function AddRoom() {
       listerEmail: user.email,
       lister: user.name,
 
-      /*
-       * IMPORTANT:
-       * A newly created room is only a DRAFT.
-       * It is NOT sent to admin yet.
-       */
+      
       status: editingRoomId ? undefined : "draft",
     };
 
-    /* =================================================
-       EDIT EXISTING ROOM
-    ================================================= */
+   
 
     if (editingRoomId) {
       updateRoom(editingRoomId, roomData);
@@ -225,9 +200,7 @@ export default function AddRoom() {
       return;
     }
 
-    /* =================================================
-       CREATE NEW ROOM
-    ================================================= */
+    
 
     const newRoom = {
       id: `room-${Date.now()}`,
@@ -249,15 +222,10 @@ export default function AddRoom() {
     resetForm();
   };
 
-  /* =====================================================
-     EDIT ROOM
-  ===================================================== */
+  
 
   const handleEdit = (room) => {
-    /*
-     * Only draft / rejected rooms should normally
-     * be editable.
-     */
+    
 
     if (
       room.status !== "draft" &&
@@ -298,10 +266,7 @@ export default function AddRoom() {
     });
   };
 
-  /* =====================================================
-     DELETE ROOM
-  ===================================================== */
-
+  
   const handleDelete = async (roomId) => {
     const result = await Swal.fire({
       title: "Delete this room?",
@@ -328,9 +293,7 @@ export default function AddRoom() {
     });
   };
 
-  /* =====================================================
-     SUBMIT FOR ADMIN APPROVAL
-  ===================================================== */
+  
 
   const handleSubmitForApproval = async (roomId) => {
     const result = await Swal.fire({
@@ -358,9 +321,7 @@ export default function AddRoom() {
     });
   };
 
-  /* =====================================================
-     ONLY THIS LISTER'S ROOMS
-  ===================================================== */
+ 
 
   const myRooms = rooms.filter(
     (room) =>
@@ -370,10 +331,7 @@ export default function AddRoom() {
   return (
     <div className="container-page py-12">
 
-      {/* =================================================
-          PAGE HEADER
-      ================================================= */}
-
+     
       <div className="max-w-3xl">
 
         <p className="text-sm font-black uppercase tracking-widest text-teal-700">
@@ -392,9 +350,6 @@ export default function AddRoom() {
 
       </div>
 
-      {/* =================================================
-          CREATE / EDIT FORM
-      ================================================= */}
 
       <form
         onSubmit={submit}
@@ -553,9 +508,7 @@ export default function AddRoom() {
 
         </div>
 
-        {/* =================================================
-            OUTSIDE PHOTOS
-        ================================================= */}
+       
 
         <div className="mt-7">
 
@@ -611,10 +564,7 @@ export default function AddRoom() {
 
         </div>
 
-        {/* =================================================
-            INSIDE PHOTOS
-        ================================================= */}
-
+       
         <div className="mt-7">
 
           <label className="mb-2 block text-sm font-bold">
@@ -669,15 +619,11 @@ export default function AddRoom() {
 
         </div>
 
-        {/* =================================================
-            REVIEW INFORMATION
-        ================================================= */}
+        
 
         
 
-        {/* =================================================
-            CREATE / UPDATE BUTTONS
-        ================================================= */}
+        
 
         <div className="mt-6 flex flex-wrap gap-3">
 
@@ -704,10 +650,7 @@ export default function AddRoom() {
 
       </form>
 
-      {/* =================================================
-          MY ROOM LISTINGS
-      ================================================= */}
-
+     
       <section className="mt-12 max-w-5xl">
 
         <div className="mb-5">
@@ -822,9 +765,7 @@ export default function AddRoom() {
 
                   </div>
 
-                  {/* =================================================
-                      ACTION BUTTONS
-                  ================================================= */}
+                  
 
                   <div className="flex flex-wrap gap-2">
 

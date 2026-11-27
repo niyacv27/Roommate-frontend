@@ -17,9 +17,7 @@ export default function MyRooms() {
 
   const requests = getUserRequests(user?.id);
 
-  // =====================================================
-  // FIND ROOM
-  // =====================================================
+  
 
   const getRoom = (request) => {
     return rooms.find(
@@ -29,9 +27,7 @@ export default function MyRooms() {
     );
   };
 
-  // =====================================================
-  // PAYMENT
-  // =====================================================
+  
 
   const handlePayment = async (request) => {
     try {
@@ -48,10 +44,7 @@ export default function MyRooms() {
         return;
       }
 
-      // -----------------------------------------------
-      // TOKEN AMOUNT
-      // -----------------------------------------------
-
+      
       const amount = Number(
         request.paymentAmount ||
         room.deposit ||
@@ -69,9 +62,7 @@ export default function MyRooms() {
         return;
       }
 
-      // -----------------------------------------------
-      // PAYMENT CONFIRMATION
-      // -----------------------------------------------
+      
 
       const result = await Swal.fire({
         title: "Pay Token Deposit",
@@ -126,9 +117,7 @@ export default function MyRooms() {
         return;
       }
 
-      // -----------------------------------------------
-      // FRONTEND DEMO PAYMENT
-      // -----------------------------------------------
+     
 
       const paymentReference =
         `RR-${Date.now()}`;
@@ -150,9 +139,7 @@ export default function MyRooms() {
           paymentReference
         );
 
-      // -----------------------------------------------
-      // CHECK WHETHER PAYMENT WAS UPDATED
-      // -----------------------------------------------
+      
 
       if (!updatedRequest) {
         await Swal.fire({
@@ -171,9 +158,7 @@ export default function MyRooms() {
         updatedRequest
       );
 
-      // -----------------------------------------------
-      // SUCCESS MESSAGE
-      // -----------------------------------------------
+      
 
       await Swal.fire({
         title: "Payment Successful",
@@ -256,9 +241,7 @@ export default function MyRooms() {
     }
   };
 
-  // =====================================================
-  // STATUS TEXT
-  // =====================================================
+  
 
   const getStatusText = (request) => {
     if (
@@ -288,10 +271,7 @@ export default function MyRooms() {
     return request.status;
   };
 
-  // =====================================================
-  // STATUS CLASS
-  // =====================================================
-
+  
   const getStatusClass = (request) => {
     if (
       request.paymentStatus === "paid"
@@ -320,9 +300,7 @@ export default function MyRooms() {
     return "bg-slate-100 text-slate-700";
   };
 
-  // =====================================================
-  // LOGIN CHECK
-  // =====================================================
+  
 
   if (!user) {
     return (
@@ -349,16 +327,11 @@ export default function MyRooms() {
     );
   }
 
-  // =====================================================
-  // RENDER
-  // =====================================================
-
+ 
   return (
     <div className="container-page py-12">
 
-      {/* =================================================
-          HEADER
-      ================================================= */}
+      
 
       <div>
 
@@ -377,9 +350,7 @@ export default function MyRooms() {
 
       </div>
 
-      {/* =================================================
-          SUMMARY
-      ================================================= */}
+      
 
       <div className="mt-8 grid gap-4 md:grid-cols-4">
 
@@ -461,10 +432,7 @@ export default function MyRooms() {
 
       </div>
 
-      {/* =================================================
-          REQUEST LIST
-      ================================================= */}
-
+      
       <div className="mt-8 space-y-5">
 
         {requests.length === 0 ? (
@@ -613,9 +581,7 @@ export default function MyRooms() {
                       </div>
                     )}
 
-                    {/* =================================================
-                        PENDING
-                    ================================================= */}
+                    
 
                     {request.status ===
                       "pending" && (
@@ -630,9 +596,7 @@ export default function MyRooms() {
 
                     )}
 
-                    {/* =================================================
-                        APPROVED
-                    ================================================= */}
+                    
 
                     {request.status ===
                       "approved" &&
@@ -650,9 +614,7 @@ export default function MyRooms() {
 
                     )}
 
-                    {/* =================================================
-                        PAID
-                    ================================================= */}
+                    
 
                     {request.paymentStatus ===
                       "paid" && (
@@ -733,9 +695,7 @@ export default function MyRooms() {
 
                     )}
 
-                    {/* =================================================
-                        REJECTED
-                    ================================================= */}
+                    
 
                     {request.status ===
                       "rejected" && (
@@ -750,9 +710,7 @@ export default function MyRooms() {
 
                     )}
 
-                    {/* =================================================
-                        ACTIONS
-                    ================================================= */}
+                    
 
                     <div className="mt-6 flex flex-wrap gap-3">
 
